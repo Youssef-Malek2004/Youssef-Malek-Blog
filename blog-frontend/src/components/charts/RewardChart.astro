@@ -1,0 +1,40 @@
+---
+const data = [10, 20, 30, 40, 60, 80, 120, 160, 200, 250, 300, 350, 400, 420, 430, 440, 445, 448, 450];
+const max = Math.max(...data);
+const width = 320;
+const height = 120;
+const padding = 30;
+const points = data
+  .map((d, i) => {
+    const x = padding + (i * (width - 2 * padding)) / (data.length - 1);
+    const y = height - padding - (d / max) * (height - 2 * padding);
+    return `${x},${y}`;
+  })
+  .join(" ");
+---
+
+<figure class="chart">
+  <svg viewBox={`0 0 ${width} ${height}`} width={width} height={height} role="img" aria-label="Line chart of reward increasing over training episodes">
+    <polyline fill="none" stroke="#3b82f6" stroke-width="3" points={points} />
+    <line x1={padding} y1={height - padding} x2={width - padding} y2={height - padding} stroke="var(--border)" />
+    <line x1={padding} y1={padding} x2={padding} y2={height - padding} stroke="var(--border)" />
+    <text x={padding} y={height - 8} font-size="10" fill="var(--text-faint)">0</text>
+    <text x={padding} y={padding - 8} font-size="10" fill="var(--text-faint)">Reward</text>
+    <text x={width - padding} y={height - 8} font-size="10" fill="var(--text-faint)" text-anchor="end">Episodes</text>
+  </svg>
+  <figcaption>Reward increases as the agent learns.</figcaption>
+</figure>
+
+<style>
+  .chart {
+    margin: 2rem 0;
+    text-align: center;
+  }
+  .chart svg {
+    max-width: 100%;
+    height: auto;
+    background: var(--bg-subtle);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+  }
+</style>

@@ -12,6 +12,10 @@ dist
 dist-ssr
 *.local
 
+# Astro
+.astro/
+.vercel/
+
 # Editor directories and files
 .vscode/*
 !.vscode/extensions.json
@@ -26,3 +30,6 @@ dist-ssr
 mock-content-*.mdx
 
 .env.local
+
+# Playwright
+.playwright-mcp/

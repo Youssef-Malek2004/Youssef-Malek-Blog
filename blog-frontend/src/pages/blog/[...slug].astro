@@ -1,0 +1,23 @@
+---
+import { getCollection, render } from "astro:content";
+import type { GetStaticPaths } from "astro";
+import BlogPost from "../../layouts/BlogPost.astro";
+import Callout from "../../components/mdx/Callout.astro";
+import Figure from "../../components/mdx/Figure.astro";
+import { readingTime } from "../../lib/reading-time";
+
+export const getStaticPaths = (async () => {
+  const posts = await getCollection("blog", ({ data }) => !data.draft);
+  return posts.map((entry) => ({ params: { slug: entry.id }, props: { entry } }));
+}) satisfies GetStaticPaths;
+
+const { entry } = Astro.props;
+const { Content, headings } = await render(entry);
+
+// Components available to every MDX post.
+const components = { Callout, Figure };
+---
+
+<BlogPost entry={entry} headings={headings} readingTime={readingTime(entry.body)}>
+  <Content components={components} />
+</BlogPost>

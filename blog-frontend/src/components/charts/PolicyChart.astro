@@ -1,0 +1,42 @@
+---
+const data = [0.2, 0.25, 0.3, 0.4, 0.55, 0.7, 0.8, 0.88, 0.93, 0.97, 1.0];
+const width = 320;
+const height = 120;
+const padding = 30;
+const max = 1.0;
+const points = data
+  .map((d, i) => {
+    const x = padding + (i * (width - 2 * padding)) / (data.length - 1);
+    const y = height - padding - (d / max) * (height - 2 * padding);
+    return `${x},${y}`;
+  })
+  .join(" ");
+const areaPoints = `${padding},${height - padding} ` + points + ` ${width - padding},${height - padding}`;
+---
+
+<figure class="chart">
+  <svg viewBox={`0 0 ${width} ${height}`} width={width} height={height} role="img" aria-label="Area chart of policy score improving over episodes">
+    <polygon fill="#f59e0b" stroke="none" points={areaPoints} opacity={0.35} />
+    <polyline fill="none" stroke="#f59e0b" stroke-width="3" points={points} />
+    <line x1={padding} y1={height - padding} x2={width - padding} y2={height - padding} stroke="var(--border)" />
+    <line x1={padding} y1={padding} x2={padding} y2={height - padding} stroke="var(--border)" />
+    <text x={padding} y={height - 8} font-size="10" fill="var(--text-faint)">0</text>
+    <text x={padding} y={padding - 8} font-size="10" fill="var(--text-faint)">Policy Score</text>
+    <text x={width - padding} y={height - 8} font-size="10" fill="var(--text-faint)" text-anchor="end">Episodes</text>
+  </svg>
+  <figcaption>Policy improves with training.</figcaption>
+</figure>
+
+<style>
+  .chart {
+    margin: 2rem 0;
+    text-align: center;
+  }
+  .chart svg {
+    max-width: 100%;
+    height: auto;
+    background: var(--bg-subtle);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+  }
+</style>

@@ -1,0 +1,130 @@
+---
+import BaseLayout from "../layouts/BaseLayout.astro";
+
+const faqs = [
+  {
+    q: "What is “Found in the Loop” about?",
+    a: "It's my personal learning journey — a space where I document deep work, mini-projects, and breakthroughs in AI/ML. It's also a guide for anyone feeling stuck in their own negative loop, with insights to help you break free and grow with purpose.",
+  },
+  {
+    q: "Who's the author?",
+    a: "I'm Youssef Malek, a computer-engineering student at GUC and a software-engineering intern at Procore. (Check out the About page.)",
+  },
+  { q: "How often do you post?", a: "Around a big Weekly Deep Dive plus shorter mini-posts." },
+  {
+    q: "Can I recommend a resource for your roadmap?",
+    a: "Absolutely — send it over via email or LinkedIn DM. If it aligns with my learning goals or helps others, I'll gladly add it.",
+  },
+  {
+    q: "Can I subscribe by email?",
+    a: "Yes. There's a Subscribe item at the top of the screen at all times. Press it and enter your email — you'll only get an email when something new is published, at no cost.",
+  },
+  {
+    q: "What tech stack powers the blog?",
+    a: "Astro with React islands, MDX for content, KaTeX for math, and a small .NET API for the newsletter.",
+  },
+  {
+    q: "Do you accept guest posts?",
+    a: "If you have something to share or want to collaborate without any AI fluff or hype, sure — DM me on LinkedIn (info in the footer).",
+  },
+  { q: "Found a mistake — how can I report it?", a: "DM me on LinkedIn or send an email and I'll fix it quickly." },
+  { q: "Can I reuse your diagrams / code?", a: "All original material is MIT-licensed. Use it, modify it — just credit with a link back." },
+  { q: "Which languages do you write in?", a: "Posts are in English. Maybe I'll translate to Arabic someday." },
+  {
+    q: "What's next for the site?",
+    a: "I'm working on a smart way to recommend content to new readers — powered by what some might call a majestic being… others might say a recommendation engine. 😄",
+  },
+  {
+    q: "How do I ask another question?",
+    a: "Easy — just shoot me an email. I usually reply when I get a moment, and if your question stands out I might feature it on the site's upcoming Wall of Fame. 👑",
+  },
+];
+
+const jsonLd = [
+  {
+    "@context": "https://schema.org",
+    "@type": "FAQPage",
+    mainEntity: faqs.map((f) => ({
+      "@type": "Question",
+      name: f.q,
+      acceptedAnswer: { "@type": "Answer", text: f.a },
+    })),
+  },
+];
+---
+
+<BaseLayout title="FAQs | Found in the Loop" description="Frequently asked questions about Found in the Loop — the blog, the author, posting cadence, subscriptions, and reuse." jsonLd={jsonLd}>
+  <div class="faqs container">
+    <h1 class="faqs__heading">Frequently Asked Questions</h1>
+    <div class="faqs__list">
+      {
+        faqs.map((f) => (
+          <details class="faq">
+            <summary>{f.q}</summary>
+            <p>{f.a}</p>
+          </details>
+        ))
+      }
+    </div>
+  </div>
+</BaseLayout>
+
+<style>
+  .faqs {
+    max-width: var(--measure);
+    padding-top: 2.5rem;
+  }
+  .faqs__heading {
+    font-family: var(--font-sans);
+    font-size: 0.95rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+    color: var(--accent);
+    text-align: center;
+    margin: 0 0 2rem;
+  }
+  .faqs__list {
+    display: flex;
+    flex-direction: column;
+    gap: 0.75rem;
+  }
+  .faq {
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    background: var(--bg-elevated);
+    overflow: hidden;
+  }
+  .faq summary {
+    padding: 1rem 1.25rem;
+    font-family: var(--font-sans);
+    font-weight: 600;
+    cursor: pointer;
+    list-style: none;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 1rem;
+  }
+  .faq summary::-webkit-details-marker {
+    display: none;
+  }
+  .faq summary::after {
+    content: "+";
+    color: var(--text-faint);
+    font-size: 1.3rem;
+    transition: transform 0.2s ease;
+  }
+  .faq[open] summary::after {
+    transform: rotate(45deg);
+  }
+  .faq summary:hover {
+    color: var(--accent);
+  }
+  .faq p {
+    margin: 0;
+    padding: 0 1.25rem 1.1rem;
+    color: var(--text-muted);
+    line-height: 1.65;
+  }
+</style>
