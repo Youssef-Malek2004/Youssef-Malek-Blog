@@ -1,0 +1,43 @@
+---
+interface Props {
+  variant?: "note" | "lede" | "quote";
+}
+const { variant = "note" } = Astro.props;
+---
+
+<aside class:list={["callout", `callout--${variant}`]}>
+  <slot />
+</aside>
+
+<style>
+  .callout {
+    margin-block: 2rem;
+    padding: 1.1rem 1.4rem;
+    border-radius: var(--radius);
+    background: var(--bg-subtle);
+    border: 1px solid var(--border);
+  }
+  .callout :global(p) {
+    margin: 0;
+  }
+  .callout :global(p + p) {
+    margin-top: 0.75em;
+  }
+  .callout--lede {
+    background: color-mix(in srgb, var(--accent) 8%, transparent);
+    border-color: color-mix(in srgb, var(--accent) 30%, transparent);
+    border-left: 3px solid var(--accent);
+    font-size: 1.15rem;
+    font-style: italic;
+    color: var(--text);
+  }
+  .callout--quote {
+    background: none;
+    border: 0;
+    border-left: 3px solid var(--accent);
+    border-radius: 0;
+    font-style: italic;
+    text-align: center;
+    color: var(--text-muted);
+  }
+</style>
