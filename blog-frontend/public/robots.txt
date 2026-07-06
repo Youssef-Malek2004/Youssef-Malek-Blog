@@ -1,4 +1,4 @@
 User-agent: *
 Allow: /
 
-Sitemap: https://youssefmalek.com/sitemap-index.xml
+Sitemap: https://www.youssefmalek.com/sitemap-index.xml

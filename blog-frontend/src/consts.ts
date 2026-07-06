@@ -1,5 +1,5 @@
 /** Site-wide constants used across metadata, JSON-LD, and the RSS feed. */
-export const SITE_URL = "https://youssefmalek.com";
+export const SITE_URL = "https://www.youssefmalek.com";
 export const SITE_TITLE = "Found in the Loop";
 export const SITE_TAGLINE = "Found in the Loop | Youssef Malek";
 export const SITE_DESCRIPTION =
