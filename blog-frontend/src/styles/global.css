@@ -174,3 +174,125 @@ img {
 .skip-link:focus {
   top: 1rem;
 }
+
+/* ------------------------------------------------------------------ *
+ *  Subscribe modal (React island)
+ * ------------------------------------------------------------------ */
+.modal-overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 100;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 1.25rem;
+  background: rgba(0, 0, 0, 0.5);
+  backdrop-filter: blur(6px);
+}
+/* The class's display:flex would otherwise override the [hidden] attribute
+   (author rules beat the UA [hidden] rule), keeping the modal always visible. */
+.modal-overlay[hidden] {
+  display: none;
+}
+.modal-card {
+  width: 100%;
+  max-width: 420px;
+  background: var(--bg-elevated);
+  color: var(--text);
+  border: 1px solid var(--border);
+  border-radius: 18px;
+  box-shadow: var(--shadow);
+  overflow: hidden;
+}
+.modal-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  padding: 1.1rem 1.4rem;
+  border-bottom: 1px solid var(--border);
+}
+.modal-head h2 {
+  font-size: 1.1rem;
+  font-weight: 700;
+  margin: 0;
+}
+.modal-close {
+  background: none;
+  border: 0;
+  font-size: 1.5rem;
+  line-height: 1;
+  cursor: pointer;
+  color: var(--text-faint);
+}
+.modal-close:hover {
+  color: var(--accent);
+}
+.modal-body {
+  padding: 1.4rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.85rem;
+}
+.modal-input {
+  width: 100%;
+  padding: 0.7rem 0.9rem;
+  border-radius: 10px;
+  border: 1px solid var(--border);
+  background: var(--bg);
+  color: var(--text);
+  font: inherit;
+}
+.modal-input:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 1px;
+}
+.modal-submit {
+  width: 100%;
+  padding: 0.7rem 1rem;
+  border: 0;
+  border-radius: 10px;
+  background: var(--accent);
+  color: #fff;
+  font: inherit;
+  font-weight: 600;
+  cursor: pointer;
+}
+.modal-submit:disabled {
+  opacity: 0.55;
+  cursor: not-allowed;
+}
+.modal-submit:not(:disabled):hover {
+  background: var(--accent-hover);
+}
+.modal-link {
+  align-self: flex-start;
+  background: none;
+  border: 0;
+  color: var(--accent);
+  text-decoration: underline;
+  cursor: pointer;
+  font: inherit;
+}
+.modal-note {
+  margin: 0;
+}
+.modal-fineprint {
+  margin: 0;
+  font-size: 0.82rem;
+  color: var(--text-faint);
+}
+.modal-status {
+  margin: 0;
+  font-size: 0.9rem;
+  font-weight: 500;
+}
+.modal-status--success {
+  color: var(--accent);
+}
+.modal-status--error {
+  color: #e5484d;
+}
+.modal-status--info {
+  color: var(--text-muted);
+}

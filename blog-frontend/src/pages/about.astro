@@ -1,13 +1,144 @@
 ---
 import BaseLayout from "../layouts/BaseLayout.astro";
-import "../styles/prose.css";
+
+const sections = [
+  {
+    title: "Very Important Remark",
+    body: "No AI tools will be used to write this blog's content in any way. NONE. I made this blog to combat the growing urge to rely on AI tools like ChatGPT to seem more creative — and honestly, to hell with that. So if you're reading this, you're reading me: not a prompt, not a prediction, but a person.",
+  },
+  {
+    title: "Why I Started This Blog",
+    body: "I made this blog because I couldn't find anything like it: real advice from someone actually walking the same path, not just recycling hype. It's about documenting my learning journey and inviting others to learn and grow with me. I post what I'm reading, studying, and reflecting on. I hate gatekeeping, and I genuinely believe the future — especially here in Egypt — belongs to those who keep their skills sharp and stay focused. I once heard, “It's easier than ever to win because everyone else is distracted,” and I believe that with all my heart.",
+  },
+  {
+    title: "What You'll Find Here",
+    body: "Expect a Weekly Deep Dive — the heart of the blog — usually something I learned or found interesting during the week: a textbook chapter, a research paper that finally clicked, or a mini-project with a full walkthrough. Alongside it, shorter mini-posts: personal updates, recommended resources, or short thoughts on what I'm currently self-learning. I try to be as creative as possible, and I hope that shows through in everything I write.",
+  },
+  {
+    title: "The Mission",
+    body: "I'm doing this because I believe in sharing knowledge freely. Gatekeeping holds too many people back, and too much of what I see on YouTube and LinkedIn is wannabe AI creators spreading hype. I've made it my mission to counteract that.",
+  },
+  {
+    title: "The Name",
+    body: "“Found in the Loop” came from a time I was stuck in a loop — full of self-doubt, just consuming and not producing. After reading The Millionaire Fastlane, I realized the world is run by producers, so I flipped the switch and started creating. It still isn't easy — I learned from The War of Art that the thing we call doubt and laziness actually has a name: Resistance. The moment I realized I was in a loop was the moment I found myself, and I believe this is a place where you can find yourself too.",
+  },
+  {
+    title: "Final Words & Call to Action",
+    body: "First and most importantly: believe in yourself. That belief is everything. Don't just read this blog — think about how you can use what I share to grow, learn, and improve your own life. I'm not doing this for money or clicks, but if you want to stay updated, feel free to subscribe to the newsletter.",
+  },
+];
 ---
 
-<BaseLayout title="About | Found in the Loop" description="About Youssef Malek and the Found in the Loop blog.">
-  <div class="container" style="padding-top:2.5rem">
-    <div class="prose">
-      <h1>About</h1>
-      <p>Placeholder — the About page will be ported from the legacy app in a later phase.</p>
+<BaseLayout title="About | Found in the Loop" description="About Youssef Malek and the Found in the Loop blog — an honest, AI-free learning log on ML, AI, and software growth.">
+  <div class="about container">
+    <aside class="about__intro">
+      <img src="/My-New-Photo.png" alt="Youssef Malek" class="about__photo" width="140" height="140" />
+      <p class="about__bio">
+        Hi there! I'm <strong>Youssef Malek</strong>, a computer engineering student at the
+        <a href="https://www.guc.edu.eg/">German University in Cairo</a>, currently working as a
+        <strong>Software Engineering Intern</strong> at <a href="https://www.procore.com/">Procore</a>.
+      </p>
+      <p class="about__bio">
+        I became obsessed with the <strong>math behind ML and AI</strong> ever since I saw
+        <strong>Jarvis</strong> in Iron Man (not sure if that's lame or cool, honestly).
+      </p>
+      <p class="about__bio">
+        This blog's for anyone who's <strong>curious</strong>, <strong>stuck</strong>, or just needs
+        something <strong>real</strong>. No AI slop. No BS. Just authentic human content from someone in
+        the loop with you.
+      </p>
+      <p class="about__bio">
+        <a href="https://www.linkedin.com/in/youssef-momalek/">🔗 Connect with me on LinkedIn</a>
+      </p>
+    </aside>
+
+    <div class="about__main">
+      <h1 class="about__heading">About Found in the Loop</h1>
+      <div class="about__sections">
+        {
+          sections.map((s) => (
+            <section class="about__card">
+              <h2>{s.title}</h2>
+              <p>{s.body}</p>
+            </section>
+          ))
+        }
+        <p class="about__cta">
+          Okay, that's enough about me — <a href="/">let's get into the blog →</a>
+        </p>
+      </div>
     </div>
   </div>
 </BaseLayout>
+
+<style>
+  .about {
+    display: grid;
+    gap: 3rem;
+    padding-top: 2.5rem;
+    grid-template-columns: minmax(0, 1fr);
+  }
+  @media (min-width: 900px) {
+    .about {
+      grid-template-columns: 18rem minmax(0, 1fr);
+    }
+  }
+  .about__intro {
+    align-self: start;
+  }
+  @media (min-width: 900px) {
+    .about__intro {
+      position: sticky;
+      top: 5.5rem;
+    }
+  }
+  .about__photo {
+    width: 140px;
+    height: 140px;
+    border-radius: 50%;
+    object-fit: cover;
+    border: 1px solid var(--border);
+  }
+  .about__bio {
+    color: var(--text-muted);
+    line-height: 1.6;
+    margin: 1rem 0 0;
+  }
+  .about__heading {
+    font-family: var(--font-sans);
+    font-size: 0.95rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+    color: var(--accent);
+    margin: 0 0 2rem;
+  }
+  .about__sections {
+    display: flex;
+    flex-direction: column;
+    gap: 1.25rem;
+    max-width: var(--measure);
+  }
+  .about__card {
+    padding: 1.5rem;
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    background: var(--bg-elevated);
+  }
+  .about__card h2 {
+    font-family: var(--font-sans);
+    font-size: 1.15rem;
+    margin: 0 0 0.6rem;
+    color: var(--accent);
+  }
+  .about__card p {
+    margin: 0;
+    color: var(--text-muted);
+    line-height: 1.7;
+  }
+  .about__cta {
+    font-family: var(--font-sans);
+    font-weight: 600;
+    margin: 0.5rem 0 0;
+  }
+</style>

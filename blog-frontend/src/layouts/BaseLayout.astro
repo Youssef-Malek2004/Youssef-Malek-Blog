@@ -2,6 +2,7 @@
 import BaseHead from "../components/BaseHead.astro";
 import Header from "../components/Header.astro";
 import Footer from "../components/Footer.astro";
+import SubscribeModal from "../components/SubscribeModal.astro";
 
 interface Props {
   title: string;
@@ -28,5 +29,6 @@ const props = Astro.props;
       <slot />
     </main>
     <Footer />
+    <SubscribeModal />
   </body>
 </html>

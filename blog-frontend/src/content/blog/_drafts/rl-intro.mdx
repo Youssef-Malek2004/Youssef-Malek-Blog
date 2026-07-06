@@ -1,0 +1,47 @@
+---
+title: "Mastering the Foundations of Reinforcement Learning"
+description: "Dive deep into the world of Reinforcement Learning — from agents and environments to rewards and policies — through a practical, hands-on guide that blends theory with code and real-world applications."
+date: 2025-05-25
+tags: ["Reinforcement Learning", "Machine Learning"]
+draft: true
+---
+
+import Callout from "../../../components/mdx/Callout.astro";
+import RewardChart from "../../../components/charts/RewardChart.astro";
+
+<Callout variant="quote">
+
+**Reinforcement Learning (RL)** is a branch of machine learning where an agent learns to make decisions by interacting with an environment. The agent receives rewards or penalties based on its actions and aims to maximize the cumulative reward over time.
+
+</Callout>
+
+## Key Concepts
+
+- **Agent** — the learner or decision maker.
+- **Environment** — the world the agent interacts with.
+- **Reward** — feedback from the environment.
+- **Policy** — the strategy the agent uses to decide actions.
+
+Reinforcement Learning has powered innovations in **robotics**, **game AI** (AlphaGo, OpenAI Five), and **real-time recommendation systems**.
+
+## Example: A Simple RL Loop
+
+```python
+for episode in range(100):
+    state = env.reset()
+    done = False
+    while not done:
+        action = agent.act(state)
+        next_state, reward, done, _ = env.step(action)
+        agent.learn(state, action, reward, next_state)
+        state = next_state
+```
+
+## Why RL Is Exciting
+
+- Powers breakthroughs in robotics, games (AlphaGo, Dota 2), and recommendation systems.
+- Enables agents to learn complex behaviors from scratch.
+
+## Reward Over Time
+
+<RewardChart />

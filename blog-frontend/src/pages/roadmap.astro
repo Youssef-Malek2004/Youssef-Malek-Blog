@@ -1,13 +1,264 @@
 ---
 import BaseLayout from "../layouts/BaseLayout.astro";
-import "../styles/prose.css";
+
+type Status = "done" | "inProgress" | "notStarted";
+const statusLabel: Record<Status, string> = {
+  done: "Done",
+  inProgress: "In progress",
+  notStarted: "Not started",
+};
+
+const milestones: { title: string; status: Status; deadline: string; description: string; resources: string[] }[] = [
+  {
+    title: "ML & DL Foundations",
+    status: "done",
+    deadline: "March 2025",
+    description: "Basic concepts in ML & DL, setting the stage for more advanced topics.",
+    resources: ["ISLP (Introduction to Statistical Learning)", "Machine Learning with PyTorch and Scikit-Learn"],
+  },
+  {
+    title: "NLP & Generative DL",
+    status: "done",
+    deadline: "May 2025",
+    description: "Focused on understanding transformers and text generation.",
+    resources: ["NLP with Transformers", "Generative Deep Learning"],
+  },
+  {
+    title: "Time Series",
+    status: "inProgress",
+    deadline: "July 2025",
+    description: "Exploring time series forecasting with both classical and DL approaches.",
+    resources: [
+      "Time Series Analysis and Its Applications",
+      "Deep Learning for Time Series Forecasting Cookbook",
+      "Weekly Paper: Transformer Variants",
+    ],
+  },
+  {
+    title: "ML Theory & Math",
+    status: "notStarted",
+    deadline: "September 2025",
+    description: "Deepening understanding of ML theory and foundational math.",
+    resources: ["Elements of Statistical Learning", "Math for Machine Learning"],
+  },
+  {
+    title: "Transformer Deep Dive",
+    status: "inProgress",
+    deadline: "Till the Singularity",
+    description: "Reading core papers and internals of transformers for various modalities.",
+    resources: ["Attention is All You Need (Vaswani et al.)", "Upcoming Papers…"],
+  },
+];
+
+const reviews = [
+  { title: "ISLP (Introduction to Statistical Learning)", usedIn: ["ML & DL Foundations"], review: "A not-so-gentle introduction to statistical learning. Great if you're just learning ML, with great Python examples — but it can get lengthy." },
+  { title: "Machine Learning with PyTorch and Scikit-Learn", usedIn: ["ML & DL Foundations"], review: "Honestly the best book I've read so far on ML and DL. Brings complex concepts like GNNs across in a fun, simple way — a must read!" },
+  { title: "NLP with Transformers", usedIn: ["NLP & Generative DL"], review: "Covers HuggingFace's ecosystem and modern NLP. Very hands-on and up to date." },
+  { title: "Generative Deep Learning", usedIn: ["NLP & Generative DL"], review: "Walks you through generating images, text, and more with DL models. Great for GenAI beginners." },
+  { title: "Time Series Analysis and Its Applications", usedIn: ["Time Series"], review: "Still not complete, but enjoying the math and exercises." },
+  { title: "Deep Learning for Time Series Forecasting Cookbook", usedIn: ["Time Series"], review: "Didn't read enough for a review yet!" },
+  { title: "Elements of Statistical Learning", usedIn: ["ML Theory & Math"], review: "Tried reading this before ISLP and found it really hard — can't wait to try again!" },
+  { title: "Math for Machine Learning", usedIn: ["ML Theory & Math"], review: "Essential math — linear algebra, calculus, probability — explained with ML context." },
+  { title: "Attention is All You Need (Vaswani et al.)", usedIn: ["Transformer Deep Dive"], review: "A must-read to understand how transformers work. Consider reading my bachelor's thesis too, hehe." },
+];
 ---
 
-<BaseLayout title="Roadmap & Resources | Found in the Loop" description="Learning roadmap and resources.">
-  <div class="container" style="padding-top:2.5rem">
-    <div class="prose">
-      <h1>Roadmap &amp; Resources</h1>
-      <p>Placeholder — the interactive roadmap will be ported from the legacy app in a later phase.</p>
-    </div>
+<BaseLayout title="Roadmap & Resources | Found in the Loop" description="My learning roadmap through ML, deep learning, NLP, and time series — plus honest reviews of the books and papers I'm using.">
+  <div class="roadmap container">
+    <header class="roadmap__intro">
+      <h1>My Learning Roadmap</h1>
+      <p>
+        A living timeline of what I'm studying — arranged by timeline and dependency. Want to <span
+          class="hl">propose changes</span> or share <span class="hl">resource advice</span>? Send me a
+        personal email (it's in the footer). We're all in the loop, after all 😉
+      </p>
+    </header>
+
+    <ol class="timeline">
+      {
+        milestones.map((m) => (
+          <li class:list={["milestone", `milestone--${m.status}`]}>
+            <div class="milestone__dot" aria-hidden="true" />
+            <div class="milestone__body">
+              <div class="milestone__head">
+                <h2>{m.title}</h2>
+                <span class:list={["badge", `badge--${m.status}`]}>{statusLabel[m.status]}</span>
+              </div>
+              <p class="milestone__meta">Target: {m.deadline}</p>
+              <p class="milestone__desc">{m.description}</p>
+              <ul class="milestone__resources">
+                {m.resources.map((r) => <li>{r}</li>)}
+              </ul>
+            </div>
+          </li>
+        ))
+      }
+    </ol>
+
+    <section class="reviews">
+      <h2 class="reviews__heading">Resources & Reviews</h2>
+      <div class="reviews__grid">
+        {
+          reviews.map((r) => (
+            <article class="review">
+              <h3>{r.title}</h3>
+              <p class="review__used"><span>Used in:</span> {r.usedIn.join(", ")}</p>
+              <p class="review__text"><span>Review:</span> {r.review}</p>
+            </article>
+          ))
+        }
+      </div>
+    </section>
   </div>
 </BaseLayout>
+
+<style>
+  .roadmap {
+    max-width: var(--measure-wide);
+    padding-top: 2.5rem;
+  }
+  .roadmap__intro {
+    max-width: var(--measure);
+    margin-bottom: 3rem;
+  }
+  .roadmap__intro h1 {
+    font-family: var(--font-sans);
+    font-size: clamp(1.8rem, 4vw, 2.4rem);
+    letter-spacing: -0.02em;
+    margin: 0 0 0.75rem;
+  }
+  .roadmap__intro p {
+    color: var(--text-muted);
+    line-height: 1.65;
+    margin: 0;
+  }
+  .hl {
+    color: var(--accent);
+    font-weight: 600;
+  }
+
+  .timeline {
+    list-style: none;
+    margin: 0 0 4rem;
+    padding: 0;
+    position: relative;
+  }
+  .timeline::before {
+    content: "";
+    position: absolute;
+    left: 7px;
+    top: 6px;
+    bottom: 6px;
+    width: 2px;
+    background: var(--border);
+  }
+  .milestone {
+    position: relative;
+    padding: 0 0 2rem 2.25rem;
+  }
+  .milestone__dot {
+    position: absolute;
+    left: 0;
+    top: 4px;
+    width: 16px;
+    height: 16px;
+    border-radius: 50%;
+    background: var(--bg);
+    border: 3px solid var(--text-faint);
+  }
+  .milestone--done .milestone__dot {
+    border-color: var(--accent);
+    background: var(--accent);
+  }
+  .milestone--inProgress .milestone__dot {
+    border-color: var(--accent);
+  }
+  .milestone__head {
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+    flex-wrap: wrap;
+  }
+  .milestone__head h2 {
+    font-family: var(--font-sans);
+    font-size: 1.3rem;
+    margin: 0;
+  }
+  .badge {
+    font-family: var(--font-sans);
+    font-size: 0.72rem;
+    font-weight: 600;
+    padding: 0.15rem 0.6rem;
+    border-radius: 999px;
+    border: 1px solid var(--border);
+    color: var(--text-muted);
+  }
+  .badge--done {
+    color: var(--accent);
+    border-color: color-mix(in srgb, var(--accent) 40%, transparent);
+    background: color-mix(in srgb, var(--accent) 10%, transparent);
+  }
+  .badge--inProgress {
+    color: #d98a00;
+    border-color: color-mix(in srgb, #d98a00 40%, transparent);
+    background: color-mix(in srgb, #d98a00 10%, transparent);
+  }
+  .milestone__meta {
+    font-family: var(--font-sans);
+    font-size: 0.85rem;
+    color: var(--text-faint);
+    margin: 0.4rem 0 0;
+  }
+  .milestone__desc {
+    color: var(--text-muted);
+    margin: 0.6rem 0 0.8rem;
+    line-height: 1.6;
+  }
+  .milestone__resources {
+    margin: 0;
+    padding-left: 1.2rem;
+    color: var(--text-muted);
+  }
+  .milestone__resources li {
+    margin: 0.2rem 0;
+  }
+
+  .reviews__heading {
+    font-family: var(--font-sans);
+    font-size: 1.5rem;
+    text-align: center;
+    margin: 0 0 1.75rem;
+  }
+  .reviews__grid {
+    display: grid;
+    gap: 1.1rem;
+    grid-template-columns: repeat(auto-fill, minmax(min(100%, 320px), 1fr));
+  }
+  .review {
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    background: var(--bg-elevated);
+    padding: 1.25rem;
+    transition: border-color 0.2s ease;
+  }
+  .review:hover {
+    border-color: var(--accent);
+  }
+  .review h3 {
+    font-family: var(--font-sans);
+    font-size: 1.05rem;
+    margin: 0 0 0.5rem;
+  }
+  .review__used,
+  .review__text {
+    margin: 0.3rem 0 0;
+    font-size: 0.9rem;
+    color: var(--text-muted);
+    line-height: 1.55;
+  }
+  .review__used span,
+  .review__text span {
+    color: var(--accent);
+    font-weight: 600;
+  }
+</style>
