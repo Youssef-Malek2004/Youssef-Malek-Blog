@@ -7,7 +7,7 @@ import remarkMath from "remark-math";
 import rehypeKatex from "rehype-katex";
 
 // Canonical host. Keep in sync with the <link rel="canonical"> currently deployed.
-export const SITE = "https://www.youssefmalek.blog";
+export const SITE = "https://youssefmalek.com";
 
 // https://astro.build/config
 export default defineConfig({
